@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Entrenamiento personalizado y asesoría fitness">
+    <title>Fitness by Mia | Entrenadora Fitness</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: #171717;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            color: #ff4f91;
+            font-size: 26px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ff4f91;
+        }
+
+        /* SECCIONES */
+        section {
+            padding: 55px 8%;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #e83e83;
+            font-size: 30px;
+        }
+
+        /* PRESENTACIÓN */
+        .presentacion {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            background: white;
+        }
+
+        .presentacion img {
+            width: 45%;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .presentacion div {
+            flex: 1;
+        }
+
+        .presentacion p {
+            margin-top: 15px;
+        }
+
+        .boton {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #e83e83;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .boton:hover {
+            background: #bd2865;
+        }
+
+        /* TABLA */
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 450px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: center;
+        }
+
+        th {
+            background: #e83e83;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #fceaf1;
+        }
+
+        /* FORMULARIO */
+        .contacto {
+            background: #fff0f5;
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000015;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 5px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 18px;
+            background: #e83e83;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #bd2865;
+        }
+
+        /* MULTIMEDIA */
+        .multimedia {
+            text-align: center;
+        }
+
+        .multimedia video {
+            width: 100%;
+            max-width: 750px;
+            border-radius: 12px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #171717;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        footer a {
+            color: #ff4f91;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .presentacion {
+                flex-direction: column;
+            }
+
+            .presentacion img {
+                width: 100%;
+            }
+
+            section {
+                padding: 40px 5%;
+            }
+
+            .titulo {
+                font-size: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            form {
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO Y MENÚ -->
+    <header>
+        <h1>ENTRENAMIENTO FITNESS BY MIA</h1>
+
+        <nav aria-label="Menú principal">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#horarios">Horarios</a></li>
+                <li><a href="#video">Entrenamientos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PRESENTACIÓN -->
+        <section class="presentacion" id="inicio">
+
+            <img
+                src="https://img.magnific.com/fotos-premium/entrenador-personal-fitness-cronometro-mujer-negra-entrenando-cliente-gimnasio-su-entrenamiento-ejercicio-o-entrenamiento-salud-atleta-haciendo-tabla-su-entrenador-grabando-tiempo_590464-130506.jpg"
+                alt="Mujer realizando entrenamiento físico en el gimnasio">
+
+            <div>
+                <h2>¡Transforma tu cuerpo y mejora tu vida!</h2>
+
+                <p>
+                    ¡Hola! Soy Mia, entrenadora personal especializada
+                    en acondicionamiento físico. Mi objetivo es ayudarte
+                    a alcanzar tus metas mediante rutinas personalizadas,
+                    asesoría y motivación constante.
+                </p>
+
+                <p>
+                    No importa si estás comenzando o si ya tienes
+                    experiencia. Juntos podemos desarrollar un plan
+                    de entrenamiento adaptado a tus necesidades.
+                </p>
+
+                <a href="#contacto" class="boton">
+                    ¡Comienza ahora!
+                </a>
+            </div>
+
+        </section>
+
+        <!-- SERVICIOS -->
+        <section id="servicios">
+
+            <h2 class="titulo">Mis servicios</h2>
+
+            <p style="text-align:center;">
+                Ofrezco diferentes alternativas para ayudarte
+                a conseguir tus objetivos fitness.
+            </p>
+
+            <div style="text-align:center; margin-top:25px;">
+                <h3>Entrenamiento personalizado</h3>
+                <p>Rutinas diseñadas según tus objetivos.</p>
+
+                <h3>Tonificación muscular</h3>
+                <p>Ejercicios para fortalecer y definir tu cuerpo.</p>
+
+                <h3>Asesoría fitness en línea</h3>
+                <p>Seguimiento y orientación desde cualquier lugar.</p>
+            </div>
+
+        </section>
+
+        <!-- TABLA DE HORARIOS Y PRECIOS -->
+        <section id="horarios">
+
+            <h2 class="titulo">Horarios y precios</h2>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Servicio</th>
+                            <th>Horario</th>
+                            <th>Duración</th>
+                            <th>Precio</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Entrenamiento personal</td>
+                            <td>8:00 - 9:00 AM</td>
+                            <td>60 minutos</td>
+                            <td>$250 MXN</td>
+                        </tr>
+
+                        <tr>
+                            <td>Tonificación</td>
+                            <td>10:00 - 11:00 AM</td>
+                            <td>60 minutos</td>
+                            <td>$200 MXN</td>
+                        </tr>
+
+                        <tr>
+                            <td>Asesoría en línea</td>
+                            <td>5:00 - 6:00 PM</td>
+                            <td>60 minutos</td>
+                            <td>$150 MXN</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- VIDEO -->
+        <section class="multimedia" id="video">
+
+            <h2 class="titulo">Entrena conmigo</h2>
+
+            <p>
+                Conoce algunos ejercicios que puedes realizar
+                para mejorar tu condición física.
+            </p>
+
+           <video width="640" height="360" controls preload="metadata"
+                   poster="https://rutinasdegymparamujeres.com.es/wp-content/uploads/2024/12/ejercicios-cardiovasculares-para-mujeres-mejores-rutinas-y-beneficios.jpg">
+
+                <source src="C:\Users\zuaya\Downloads\videoentrenando.mp4"
+                        type="video/mp4">
+
+                Tu navegador no puede reproducir este video.
+            </video> 
+
+        </section>
+
+        <!-- FORMULARIO DE CONTACTO -->
+        <section class="contacto" id="contacto">
+
+            <h2 class="titulo">Contáctame</h2>
+
+            <p style="text-align:center; margin-bottom:20px;">
+                Envíame tus datos y te contactaré para comenzar
+                tu entrenamiento.
+            </p>
+
+            <form action="#" method="post">
+
+                <label for="nombre">Nombre completo:</label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Escribe tu nombre"
+                    required
+                    minlength="3">
+
+                <label for="correo">Correo electrónico:</label>
+
+                <input
+                    type="email"
+                    id="correo"
+                    name="correo"
+                    placeholder="ejemplo@correo.com"
+                    required>
+
+                <label for="mensaje">Mensaje:</label>
+
+                <textarea
+                    id="mensaje"
+                    name="mensaje"
+                    placeholder="Cuéntame cuáles son tus objetivos..."
+                    required
+                    minlength="10"></textarea>
+
+                <button type="submit">
+                    Enviar mensaje
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+        <p>
+            &copy; 2026 FITNESS BY MIA.
+            Todos los derechos reservados.
+        </p>
+
+        <p style="margin-top:12px;">
+            Sígueme en mis redes sociales:
+        </p>
+
+        <div style="margin-top:12px;">
+            <a href="https://www.instagram.com/miaamuafit/"
+               rel="noopener noreferrer">Instagram</a>
+
+            <a href="https://www.facebook.com/"
+               target="_blank"
+               rel="noopener noreferrer">Facebook</a>
+
+            <a href="https://www.tiktok.com/"
+               target="_blank"
+               rel="noopener noreferrer">TikTok</a>
+        </div>
+
+    </footer>
+
+</body>
+</html>
